@@ -5,12 +5,12 @@
   "license": "ISC",
   "author": "Bouhou",
   "type": "module",
-  "main": "index.js",
+  "main": "index.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "tsx watch index.ts",
-    "dev": "nodemon index.js",
-    "build": "node index.js"
+    "dev": "nodemon --exec tsx index.ts",
+    "build": "node index.ts"
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.4.1",

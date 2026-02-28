@@ -12,15 +12,20 @@ route.get("/users", async (req: Request, res: Response) => {
   res.json({ users });
 });
 route.post("/create-user", async (req: Request, res: Response) => {
-  const { name, email, password } = req.body;
-  const user = await prisma.user.create({
-    data: {
-      name,
-      email,
-      password,
-    },
-  });
-  res.json({ message: "user created successfully" });
+  try {
+    const { name, email, password } = req.body;
+    const user = await prisma.user.create({
+      data: {
+        name,
+        email,
+        password
+      },
+    });
+    res.json({ message: "user created successfully" });
+  } catch (error) {
+    console.log(error);
+    res.json({ message: "user not created", error });
+  }
 });
 route.delete("/delete-user/:id", async (req: Request, res: Response) => {
   const { id } = req.params;
@@ -54,11 +59,13 @@ route.get("/user/:id", async (req: Request, res: Response) => {
   res.json({ user });
 });
 route.post("/post/create", async (req: Request, res: Response) => {
-  const { title, content, userId } = req.body;
-  console.log(title, content, userId);
+  const { title, content, authorId } = req.body;
+  console.log(title, content, authorId);
   const post = await prisma.post.create({
     data: {
+      title: title,
       content: content,
+      authorId: authorId,
     },
   });
   res.json({ message: "post created successfully" });
