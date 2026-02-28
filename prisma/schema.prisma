@@ -31,6 +31,21 @@ model Post {
 model Comment{
   id Int @id @default(autoincrement())
   content String
- 
-  
 }
+
+model Student {
+  id Int @id @default(autoincrement())
+  name String
+  age Int
+  email String @unique
+  points Point[]
+}
+
+model Point {
+  id Int @id @default(autoincrement())
+  course String
+  value Int
+  student Student @relation(fields: [studentId], references: [id])
+  studentId Int
+}
+
